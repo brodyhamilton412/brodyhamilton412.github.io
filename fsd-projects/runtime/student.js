@@ -3,20 +3,22 @@ function moveScenery() {
   
   for(var i = 0; i < scenery.building.instances.length; i++){
     var buildingInstance = scenery.building.instances[i];
-    buildingInstance.x += buildingInstance.speedx - currentLevel.speed;
+    buildingInstance.x += buildingInstance.speedX - currentLevel.speed;
+      if(buildingInstance.x + buildingInstance.width < 0){
+        buildingInstance.x = scenery.building.loopWidth;
+    }
   }
-  if(buildingInstance.x + buildingInstance.width < 0){
-    buildingInstance.x = scenery.building.loopWidth;
-  }
+  
 
 
   for(var i = 0; i < scenery.lamp.instances.length; i++){
     var lampInstance = scenery.lamp.instances[i];
-    lampInstance.x += lampInstance.speedx - currentLevel.speed;
+    lampInstance.x += lampInstance.speedX - currentLevel.speed;
+      if(lampInstance.x + lampInstance.width < 0){
+        lampInstance.x = scenery.lamp.loopWidth;
+    }
   }
-  if(lampInstance.x + lampInstance.width < 0){
-    lampInstance.x = scenery.lamp.loopWidth;
-  }
+  
 
 }
 
@@ -46,10 +48,10 @@ function create(obj) {
 
 }
 
-function filterObjects(type) {
+function filteredObjects(type) {
   // TODO 5: Return only the game objects of the specified type
   var filtered = [];
-  for(var i = 0; gameObjects.length; i++){
+  for(var i = 0; i < gameObjects.length; i++){
     if(gameObjects[i].type === type){
       filtered.push(gameObjects[i]);
     }
@@ -72,7 +74,7 @@ function handleProjectileCollisions() {
     for(var j = 0; j < projectiles.length; j++){
       var currentProjectile = projectiles[j]
       if(isCollidingWithProjectile(currentObject, currentProjectile)){
-        handleProjectileCollisions(i, j)
+        handleProjectileCollision(j, i);
       }
     }
   }
@@ -80,7 +82,7 @@ function handleProjectileCollisions() {
 
 function handleHallebotGenericCollisions() {
   // TODO 9: Handle collisions between Hallebot and game objects
-  for(var i = 0; i < moveGameObjects.length; i++){
+  for(var i = 0; i < gameObjects.length; i++){
     var currentObject = gameObjects[i];
     if(currentObject.type !== "platform" ){
         if(isGenericCollision(currentObject) === true){
