@@ -48,7 +48,7 @@ function create(obj) {
 
 }
 
-function filteredObjects(type) {
+function filterObjects(type) {
   // TODO 5: Return only the game objects of the specified type
   var filtered = [];
   for(var i = 0; i < gameObjects.length; i++){
@@ -74,7 +74,7 @@ function handleProjectileCollisions() {
     for(var j = 0; j < projectiles.length; j++){
       var currentProjectile = projectiles[j]
       if(isCollidingWithProjectile(currentObject, currentProjectile)){
-        handleProjectileCollision(j, i);
+        handleProjectileObjectCollision(j, i);
       }
     }
   }
