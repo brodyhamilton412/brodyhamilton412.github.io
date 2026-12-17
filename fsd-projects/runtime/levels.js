@@ -5,13 +5,13 @@ const LEVELS = [
     name: "Level 1",
     speed: 2,
     gameObjects: [
-      { type: "obstacle", kind: "spikes", x: 1600, y: groundY },
+      { type: "obstacle", kind: "spikes", x: 1500, y: groundY },
       { type: "enemy", kind: "bug", x: 1600, y: groundY },
-      { type: "powerup", kind: "healthUp", x: 2600, y: groundY - 50 },
+      { type: "powerup", kind: "healthUp", x: 2000, y: groundY - 50 },
       {
         type: "platform",
         kind: "basicPlatform",
-        x: 800,
+        x: 600,
         y: groundY - 100,
         contactHealthChange: -5,
       },
@@ -19,19 +19,19 @@ const LEVELS = [
       {
         type: "platform",
         kind: "basicPlatform",
-        x: 1000,
+        x: 1200,
         y: groundY - 40,
         contactHealthChange: -10,
       },
       {
         type: "platform",
         kind: "basicPlatform",
-        x: 1200,
+        x: 2000,
         y: groundY - 80,
         hp: 0,
       },
 
-      { type: "goal", kind: "flag", x: 4000, y: groundY },
+      { type: "goal", kind: "flag", x: 2500, y: groundY },
     ],
   },
   {
@@ -67,6 +67,39 @@ const LEVELS = [
       { type: "goal", kind: "flag", x: 2250, y: groundY },
     ],
   },
+  {
+    name: "Level 3",
+    speed: 4,
+    gameObjects: [
+      { type: "obstacle", kind: "spikes", x: 1600, y: groundY },
+      { type: "enemy", kind: "bug", x: 1800, y: groundY },
+      { type: "powerup", kind: "healthUp", x: 2600, y: groundY - 50 },
+      {
+        type: "platform",
+        kind: "basicPlatform",
+        x: 800,
+        y: groundY - 100,
+        contactHealthChange: -5,
+      },
+      { type: "platform", kind: "basicPlatform", x: 600, y: groundY - 60 },
+      {
+        type: "platform",
+        kind: "basicPlatform",
+        x: 1000,
+        y: groundY - 40,
+        contactHealthChange: -10,
+      },
+      {
+        type: "platform",
+        kind: "basicPlatform",
+        x: 1200,
+        y: groundY - 80,
+        hp: 0,
+      },
+
+      { type: "goal", kind: "flag", x: 2500, y: groundY },
+    ],
+  }
 ];
 
 let currentLevel = LEVELS[0];
